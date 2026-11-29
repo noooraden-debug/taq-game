@@ -1095,8 +1095,8 @@ function refreshLobby(){
   $('#lobby-host-controls').style.display=G.isHost?'block':'none';
   $('#lobby-wait-box').style.display=G.isHost?'none':'block';
   if(!G.isHost){$('#lobby-host-name').textContent='المضيف';}
-  const n=G.players.filter(p=>p.connected!==false).length;const need=3;
-  $('#start-hint').textContent=n<need?('نحتاج '+need+' لاعبين على الأقل (الآن: '+n+')'):'الجميع حاضرون — يمكن بدء التحقيق!';
+  const _linked=G.players.filter(p=>p.connected!==false);const _humans=_linked.filter(p=>!p.isBot).length;const _seatedBots=_linked.filter(p=>p.isBot).length;const _wantBots=Math.min(G.cfg.bots||0,Math.max(0,12-_humans),9);const _botsFinal=Math.max(_seatedBots,_wantBots);const n=_humans+_botsFinal;const need=3;
+  $('#start-hint').textContent=n<need?('نحتاج '+need+' على الأقل — لديك '+_humans+' إنسان + '+_botsFinal+' بوت (زد عدد البوتات من إعدادات الجولة ⬆️)'):'جاهزون للتحقيق 🕵️ — '+_humans+' إنسان + '+_botsFinal+' بوت';
   $('#btn-start-game').disabled=n<need;
 }
 $('#btn-start-game').addEventListener('click',()=>{SFX.play('knock');startRound();});
